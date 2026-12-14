@@ -66,10 +66,9 @@ nav .cta{font-weight:800;text-decoration:underline;text-underline-offset:4px}
 .tl ul{margin:6px 0 0;padding-left:18px;color:var(--sub)}
 /* projects */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
-.proj{display:flex;flex-direction:column;gap:10px}
-.proj .shot{aspect-ratio:16/10;width:100%;object-fit:cover;border-radius:10px}
-.proj p{margin:0;color:var(--sub);font-size:15px}
-.proj .res{color:var(--ink);font-weight:600}
+.proj .shot-link{display:block;border-radius:10px;overflow:hidden}
+.proj .shot{aspect-ratio:16/10;width:100%;object-fit:cover;object-position:top;border-radius:10px;display:block;transition:transform .2s ease}
+.proj .shot-link:hover .shot{transform:scale(1.03)}
 .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:auto;font-weight:700}
 /* art */
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:16px}
@@ -188,11 +187,9 @@ footer{text-align:center;color:var(--sub);font-size:14px;padding:16px 0 36px}
 
 <script>
 {
-/* ================= EDIT YOUR CONTENT HERE =================
-   Fill in the fields below. For images, put a path like "images/proj1.png" in img.
-   Leave img empty ("") to show a placeholder box. Links: replace "#" with real URLs. */
+/* ================= CONTENT HERE ================= */
 
-/* STICKERS: your cutouts. Save each as a PNG with a transparent background.
+/* STICKERS:
    img:    path to the image, e.g. "images/cutout-star.png" (leave "" to show a placeholder)
    side:   "left" or "right" edge of the screen
    top:    how far down the page, as a percent (0 = very top, 100 = very bottom)
@@ -201,7 +198,7 @@ footer{text-align:center;color:var(--sub);font-size:14px;padding:16px 0 36px}
    tilt:   rotation in degrees
    ratio:  placeholder shape only (width / height); ignored once you add an image
    phone:  true = also show on phones (keep it to 2–4 so the content stays clear)
-   Add, remove or move entries freely. */
+  */
 
 const STICKERS=[
   {img:'thinking smiski.png',side:'left', top:3, edge:1, size:140,tilt:-8, ratio:1,phone:true},
@@ -290,8 +287,8 @@ $('#skills').innerHTML=Object.entries(skills).map(([g,l])=>`<div class="sk"><h3>
 
 $('#tl').innerHTML=timeline.map(t=>`<li><span class="when">${esc(t.when)}</span><div><h3>${esc(t.title)}</h3><ul>${t.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div></li>`).join('');
 
-$('#proj').innerHTML=projects.map(p=>`<article class="proj">${pic(p.img,'shot','Project screenshot')}<h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><p class="res">${esc(p.result)}</p>
-<ul class="tags">${p.stack.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="links">${p.view?`<a href="${esc(p.view)}">View</a>`:''}${p.download?`<a href="${esc(p.download)}">Download</a>`:''}</div></article>`).join('');
+$('#proj').innerHTML=projects.map(p=>{const href=p.view||p.download;const img=pic(p.img,'shot','Project screenshot');return`<article class="proj">${href?`<a class="shot-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${img}</a>`:img}<h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><p class="res">${esc(p.result)}</p>
+<ul class="tags">${p.stack.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="links">${p.view?`<a href="${esc(p.view)}">View</a>`:''}${p.download?`<a href="${esc(p.download)}">Download</a>`:''}</div></article>`}).join('');
 $('#gal').innerHTML=art.map((a,i)=>`<button class="piece" data-i="${i}">${pic(a.img,'im','Artwork image')}<b>${esc(a.title)}</b><small>${esc(a.medium)} · ${esc(a.year)}</small></button>`).join('');
 const dlg=$('#dlg');
 $('#gal').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const a=art[b.dataset.i];
